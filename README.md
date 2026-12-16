@@ -1,3 +1,23 @@
+# Lovable Clone — AI SaaS App Generator & Deployment Backend
+
+A Spring Boot monolith backend for an AI-powered SaaS application builder (Lovable clone). It orchestrates LLM-driven code generation, maintains project file trees and live Sandpack previews, stores generated artifacts in MinIO, persists metadata in PostgreSQL, secures access with JWT, manages billing via Stripe, and routes deployed apps dynamically through a Redis-backed reverse proxy.
+
+---
+
+## Architecture Overview
+
+```text
+Client (Web UI + Sandpack Preview)
+  │
+  ├── REST / SSE ──────► Spring Boot Monolith
+  │                        ├── Auth & RBAC ────────► JWT (Access / Refresh)
+  │                        ├── AI Codegen ─────────► LLM Provider API
+  │                        ├── File Artifacts ─────► MinIO (S3-compatible)
+  │                        ├── Metadata & Billing ─► PostgreSQL
+  │                        ├── Subscriptions ──────► Stripe Webhooks & API
+  │                        └── Route Registration ─► Redis
+  │
+  └── Deployed Subdomain ─► Reverse Proxy ◄─────── Redis Routing Table
 # LovableAppMono — Local `kind` Preview Deployment Pipeline
 
 End-to-end local preview system pairing a **Spring Boot** backend (`LovableAppMono`) and frontend UI with a **`kind`** Kubernetes cluster (`coder-preview`), **Redis** dynamic route table, **Vite** runner pods (`runner-pool`), and **`coder-proxy`** reverse proxy.
