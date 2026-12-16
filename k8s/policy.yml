@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: isolate-project-pods
+  namespace: coder-apps
+spec:
+  podSelector:
+    matchLabels:
+      status: busy
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: coder-proxy
+      ports:
+        - protocol: TCP
+          port: 5173
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0

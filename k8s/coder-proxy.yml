@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coder-proxy
+  namespace: coder-apps
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: coder-proxy
+  template:
+    metadata:
+      labels:
+        app: coder-proxy
+    spec:
+      containers:
+        - name: proxy
+          image: coder-proxy:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          env:
+            - name: REDIS_URL
+              value: "redis://redis-service:6379"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: coder-proxy-svc
+  namespace: coder-apps
+spec:
+  type: LoadBalancer
+  selector:
+    app: coder-proxy
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8090
+      targetPort: 80
