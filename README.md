@@ -1,4 +1,4 @@
-# ForgeAI Studio — AI SaaS App Builder & Deployment Platform
+# Lovable Clone — AI SaaS App Builder & Deployment Platform
 
 > **Holistic README & Architecture Reference** for a **Spring Boot / Spring AI** monolith implementing an end-to-end AI application builder (Lovable-style): conversational code generation, live file tree & Sandpack preview, MinIO object storage, PostgreSQL metadata, JWT authentication/authorization, Stripe subscriptions/billing, and automated Kubernetes (`KinD`) deployments routed dynamically via a Redis-backed reverse proxy.
 
@@ -70,6 +70,6 @@
                                                                   v routes
 +-----------------------------------------------------------------------------------+
 |                   Reverse Proxy  --->  KinD Kubernetes Cluster                    |
-|  *.apps.local / /p/{slug}              Namespace: forge-apps                     |
+|  *.apps.local / /p/{slug}              Namespace: coder-apps                     |
 |                                        [App Pod A]  [App Pod B]  [App Pod C]    |
 +-----------------------------------------------------------------------------------+
