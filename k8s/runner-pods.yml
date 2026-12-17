@@ -41,7 +41,7 @@ spec:
           command: ["/bin/sh", "-c", "sleep infinity"]
           env:
             - name: MC_HOST_minio
-              value: "http://minio:miniopass@minio-service:9000"
+              value: "http://${MINIO_ACCESS_KEY}:${MINIO_ACCESS_SECRET}@minio-service:9000"
           volumeMounts:
             - name: workspace
               mountPath: /app
